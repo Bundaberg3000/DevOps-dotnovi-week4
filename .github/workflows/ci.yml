@@ -17,7 +17,19 @@ jobs:
     name: Test & Quality
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        node-version: [ 18, 20, 24 ]
+
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - run: npm test
     services:
+
       postgres:
         image: postgres:18-alpine
         env:
